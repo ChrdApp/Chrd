@@ -75,8 +75,9 @@ class _LoginSecurityWidgetState extends State<LoginSecurityWidget> {
         TextEditingController(text: widget!.userData?.phoneNumber);
     _model.phoneTextFieldFocusNode ??= FocusNode();
 
-    _model.phoneTextFieldMask =
-        MaskTextInputFormatter(mask: '+# (###) ###-##-##');
+    _model.phoneTextFieldMask = MaskTextInputFormatter(
+        mask: '+# (###) ###-##-##',
+        initialText: _model.phoneTextFieldTextController?.text);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 

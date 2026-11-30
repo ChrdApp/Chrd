@@ -38,7 +38,8 @@ class _MobileNumber4WidgetState extends State<MobileNumber4Widget> {
     _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
 
-    _model.textFieldMask = MaskTextInputFormatter(mask: '(###) ###-####');
+    _model.textFieldMask = MaskTextInputFormatter(
+        mask: '(###) ###-####', initialText: _model.textController?.text);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -100,7 +101,7 @@ class _MobileNumber4WidgetState extends State<MobileNumber4Widget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Hello, ',
+                        'Hello,',
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.montserrat(

@@ -152,7 +152,7 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                       updateCallback: () => safeSetState(() {}),
                       child: CHRDLabelColumnTextWidget(
                         heading:
-                            'Edit Performance Stage for${FFAppState().vanueName}',
+                            'Edit Performance Stage for ${FFAppState().vanueName}',
                         subHeading: 'Can be changed when posting gig',
                       ),
                     ),
@@ -501,8 +501,33 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                                                                       CHRDVideoPlayerComponentWidget(
                                                                     videoUrl:
                                                                         '${venueContentItem.content}',
+                                                                    isStage:
+                                                                        true,
                                                                     callBackAction:
-                                                                        () async {},
+                                                                        () async {
+                                                                      await showDialog(
+                                                                        context:
+                                                                            context,
+                                                                        builder:
+                                                                            (alertDialogContext) {
+                                                                          return AlertDialog(
+                                                                            content:
+                                                                                Text('hiii'),
+                                                                            actions: [
+                                                                              TextButton(
+                                                                                onPressed: () => Navigator.pop(alertDialogContext),
+                                                                                child: Text('Ok'),
+                                                                              ),
+                                                                            ],
+                                                                          );
+                                                                        },
+                                                                      );
+                                                                      FFAppState()
+                                                                          .removeAtIndexFromPerformanceStageContent(
+                                                                              venueContentIndex);
+                                                                      safeSetState(
+                                                                          () {});
+                                                                    },
                                                                   ),
                                                                 ),
                                                               );
@@ -901,8 +926,30 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                                                                         stageContentItem,
                                                                         r'''$.id''',
                                                                       ),
+                                                                      isStage:
+                                                                          true,
                                                                       callBackAction:
                                                                           () async {
+                                                                        await showDialog(
+                                                                          context:
+                                                                              context,
+                                                                          builder:
+                                                                              (alertDialogContext) {
+                                                                            return AlertDialog(
+                                                                              content: Text('hiii'),
+                                                                              actions: [
+                                                                                TextButton(
+                                                                                  onPressed: () => Navigator.pop(alertDialogContext),
+                                                                                  child: Text('Ok'),
+                                                                                ),
+                                                                              ],
+                                                                            );
+                                                                          },
+                                                                        );
+                                                                        FFAppState()
+                                                                            .removeAtIndexFromPerformanceStageContent(stageContentIndex);
+                                                                        safeSetState(
+                                                                            () {});
                                                                         safeSetState(
                                                                             () {});
                                                                       },
@@ -1019,10 +1066,40 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                                                                         stageContentItem,
                                                                         r'''$.id''',
                                                                       ),
+                                                                      isStage:
+                                                                          true,
                                                                       callbackAction:
                                                                           () async {
-                                                                        safeSetState(
-                                                                            () {});
+                                                                        await StageContentTable()
+                                                                            .delete(
+                                                                          matchingRows: (rows) =>
+                                                                              rows.eqOrNull(
+                                                                            'stage_id',
+                                                                            widget!.stageId,
+                                                                          ),
+                                                                        );
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                        if (Navigator.of(context)
+                                                                            .canPop()) {
+                                                                          context
+                                                                              .pop();
+                                                                        }
+                                                                        context
+                                                                            .pushNamed(
+                                                                          EditStageWidget
+                                                                              .routeName,
+                                                                          queryParameters:
+                                                                              {
+                                                                            'stageId':
+                                                                                serializeParam(
+                                                                              widget!.stageId,
+                                                                              ParamType.int,
+                                                                            ),
+                                                                          }.withoutNulls,
+                                                                        );
                                                                       },
                                                                     ),
                                                                   ),
@@ -1270,6 +1347,10 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                         'description': _model.descriptionTextController.text,
                         'updated_at':
                             supaSerialize<DateTime>(getCurrentTimestamp),
+                        'content': FFAppState()
+                            .performanceStageContent
+                            .map((e) => e.content)
+                            .toList(),
                       },
                       matchingRows: (rows) => rows.eqOrNull(
                         'id',

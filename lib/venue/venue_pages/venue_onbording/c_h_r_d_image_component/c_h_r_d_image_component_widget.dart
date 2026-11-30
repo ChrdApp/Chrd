@@ -19,14 +19,17 @@ class CHRDImageComponentWidget extends StatefulWidget {
     bool? isHighlight,
     bool? isViewOnly,
     this.callbackAction,
+    bool? isStage,
   })  : this.isHighlight = isHighlight ?? false,
-        this.isViewOnly = isViewOnly ?? false;
+        this.isViewOnly = isViewOnly ?? false,
+        this.isStage = isStage ?? false;
 
   final String? imageUrl;
   final int? contentID;
   final bool isHighlight;
   final bool isViewOnly;
   final Future Function()? callbackAction;
+  final bool isStage;
 
   @override
   State<CHRDImageComponentWidget> createState() =>
@@ -119,6 +122,9 @@ class _CHRDImageComponentWidgetState extends State<CHRDImageComponentWidget> {
                                         widget!.contentID,
                                       ),
                                     );
+                                  } else if (widget!.isStage) {
+                                    await widget.callbackAction?.call();
+                                    return;
                                   } else {
                                     await MusicianContentTable().delete(
                                       matchingRows: (rows) => rows.eqOrNull(

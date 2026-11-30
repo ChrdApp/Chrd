@@ -21,8 +21,10 @@ class CHRDVideoPlayerComponentWidget extends StatefulWidget {
     bool? isHighlight,
     bool? isViewOnly,
     this.callBackAction,
+    bool? isStage,
   })  : this.isHighlight = isHighlight ?? false,
-        this.isViewOnly = isViewOnly ?? false;
+        this.isViewOnly = isViewOnly ?? false,
+        this.isStage = isStage ?? false;
 
   final String? videoUrl;
   final String? videoThumbnail;
@@ -30,6 +32,7 @@ class CHRDVideoPlayerComponentWidget extends StatefulWidget {
   final bool isHighlight;
   final bool isViewOnly;
   final Future Function()? callBackAction;
+  final bool isStage;
 
   @override
   State<CHRDVideoPlayerComponentWidget> createState() =>
@@ -125,6 +128,9 @@ class _CHRDVideoPlayerComponentWidgetState
                                         widget!.contentId,
                                       ),
                                     );
+                                  } else if (widget!.isStage) {
+                                    await widget.callBackAction?.call();
+                                    return;
                                   } else {
                                     await MusicianContentTable().delete(
                                       matchingRows: (rows) => rows.eqOrNull(

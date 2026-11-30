@@ -40,7 +40,8 @@ class _InviteUserWidgetState extends State<InviteUserWidget> {
     _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
 
-    _model.textFieldMask = MaskTextInputFormatter(mask: '(###) ###-####');
+    _model.textFieldMask = MaskTextInputFormatter(
+        mask: '(###) ###-####', initialText: _model.textController?.text);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 

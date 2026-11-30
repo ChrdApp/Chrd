@@ -44,7 +44,9 @@ class _CHRDPhoneNoVenueWidgetState extends State<CHRDPhoneNoVenueWidget> {
         TextEditingController(text: widget!.phoneValue);
     _model.phoneNumberFocusNode ??= FocusNode();
 
-    _model.phoneNumberMask = MaskTextInputFormatter(mask: '+# (###) ###-####');
+    _model.phoneNumberMask = MaskTextInputFormatter(
+        mask: '+# (###) ###-####',
+        initialText: _model.phoneNumberTextController?.text);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 

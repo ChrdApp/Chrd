@@ -45,7 +45,9 @@ class _CHRDPhoneNumberWidgetState extends State<CHRDPhoneNumberWidget> {
         text: functions.formatUSNumber(widget!.initialValue));
     _model.phoneNumberFocusNode ??= FocusNode();
 
-    _model.phoneNumberMask = MaskTextInputFormatter(mask: '+# (###) ###-####');
+    _model.phoneNumberMask = MaskTextInputFormatter(
+        mask: '+# (###) ###-####',
+        initialText: _model.phoneNumberTextController?.text);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
