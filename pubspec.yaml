@@ -48,9 +48,9 @@ dependencies:
   easy_debounce: 2.0.3
   equatable: 2.1.0
   ff_commons:
-    path: ./dependencies/ff_commons # 1.0.4+7
+    path: ./dependencies/ff_commons # 1.0.4+8
   ff_theme:
-    path: ./dependencies/ff_theme # 1.0.4+7
+    path: ./dependencies/ff_theme # 1.0.4+8
   file_picker: 10.3.10
   flutter_animate: 4.5.2
   flutter_cache_manager: 3.4.1

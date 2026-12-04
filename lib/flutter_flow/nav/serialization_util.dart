@@ -266,6 +266,8 @@ dynamic deserializeParam<T>(
             return GenresRow(data);
           case GigContractsRow:
             return GigContractsRow(data);
+          case GigInvitesRow:
+            return GigInvitesRow(data);
           case GigOffersRow:
             return GigOffersRow(data);
           case GigThreadsRow:
@@ -274,6 +276,8 @@ dynamic deserializeParam<T>(
             return GigsRow(data);
           case HighlightsRow:
             return HighlightsRow(data);
+          case InviteEventsRow:
+            return InviteEventsRow(data);
           case MusicianContentRow:
             return MusicianContentRow(data);
           case MusicianOpenSlotsRow:

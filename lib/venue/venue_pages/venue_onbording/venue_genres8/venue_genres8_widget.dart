@@ -169,10 +169,11 @@ class _VenueGenres8WidgetState extends State<VenueGenres8Widget> {
                                 FFAppState().venueAccountCreate.venueCapacity,
                           });
                           for (int loop1Index = 0;
-                              loop1Index < FFAppState().contentList.length;
+                              loop1Index >= 0;
                               loop1Index++) {
-                            final currentLoop1Item =
-                                FFAppState().contentList[loop1Index];
+                            final loop$1Items = FFAppState().contentList;
+                            if (loop1Index >= loop$1Items.length) break;
+                            final currentLoop1Item = loop$1Items[loop1Index];
                             _model.contentListOutputSkip =
                                 await VenueContentTable().insert({
                               'created_at':
@@ -626,11 +627,10 @@ class _VenueGenres8WidgetState extends State<VenueGenres8Widget> {
                             FFAppState().venueAccountCreate.venueCapacity,
                       });
                       _shouldSetState = true;
-                      for (int loop1Index = 0;
-                          loop1Index < FFAppState().contentList.length;
-                          loop1Index++) {
-                        final currentLoop1Item =
-                            FFAppState().contentList[loop1Index];
+                      for (int loop1Index = 0; loop1Index >= 0; loop1Index++) {
+                        final loop$1Items = FFAppState().contentList;
+                        if (loop1Index >= loop$1Items.length) break;
+                        final currentLoop1Item = loop$1Items[loop1Index];
                         _model.contentListOutput =
                             await VenueContentTable().insert({
                           'created_at':

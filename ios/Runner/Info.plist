@@ -83,10 +83,6 @@
     <!-- Start of location permission -->
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>We use your location to help users discover nearby venues, events, and relevant content.</string>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>remote-notification</string>
-	</array>    
     <!-- End of location permission -->
     <!-- Start of Branch Key -->
     <key>branch_key</key>

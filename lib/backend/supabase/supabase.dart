@@ -5,8 +5,7 @@ export 'database/database.dart';
 export 'storage/storage.dart';
 
 String _kSupabaseUrl = 'https://kasnaqcqfuqnfydsjvpy.supabase.co';
-String _kSupabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imthc25hcWNxZnVxbmZ5ZHNqdnB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc5NjgzODYsImV4cCI6MjA3MzU0NDM4Nn0._SPuU0odn9G5JybVI8r4gzLoDQG6hcYEmeCG-B_8ePs';
+String _kSupabaseAnonKey = 'sb_publishable_e64bTn0kf785CQUjuk5bfA_Axo7brfe';
 
 class SupaFlow {
   SupaFlow._();

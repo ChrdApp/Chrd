@@ -1046,7 +1046,7 @@ class _AddingPerformanceStagesWidgetState
                 ),
               ),
             ),
-            if (_model.isDataUploading_performanceStagesUrl)
+            if (FFAppState().isDataUploading)
               Align(
                 alignment: AlignmentDirectional(-1.0, 0.0),
                 child: Padding(

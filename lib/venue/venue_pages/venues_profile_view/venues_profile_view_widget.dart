@@ -254,23 +254,26 @@ class _VenuesProfileViewWidgetState extends State<VenuesProfileViewWidget> {
                                                                 true)) {
                                                               for (int loop1Index =
                                                                       0;
-                                                                  loop1Index <
-                                                                      getJsonField(
-                                                                        (_model.venueDeleteOutput?.jsonBody ??
-                                                                            ''),
-                                                                        r'''$[:].file_url''',
-                                                                        true,
-                                                                      )!
-                                                                          .length;
+                                                                  loop1Index >=
+                                                                      0;
                                                                   loop1Index++) {
-                                                                final currentLoop1Item =
+                                                                final loop$1Items =
                                                                     getJsonField(
                                                                   (_model.venueDeleteOutput
                                                                           ?.jsonBody ??
                                                                       ''),
                                                                   r'''$[:].file_url''',
                                                                   true,
-                                                                )![loop1Index];
+                                                                );
+                                                                if (loop$1Items ==
+                                                                        null ||
+                                                                    loop1Index >=
+                                                                        loop$1Items
+                                                                            .length)
+                                                                  break;
+                                                                final currentLoop1Item =
+                                                                    loop$1Items[
+                                                                        loop1Index];
                                                                 await deleteSupabaseFileFromPublicUrl(
                                                                     currentLoop1Item
                                                                         .toString());

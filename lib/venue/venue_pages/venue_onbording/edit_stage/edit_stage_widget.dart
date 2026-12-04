@@ -930,28 +930,43 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                                                                           true,
                                                                       callBackAction:
                                                                           () async {
-                                                                        await showDialog(
-                                                                          context:
-                                                                              context,
-                                                                          builder:
-                                                                              (alertDialogContext) {
-                                                                            return AlertDialog(
-                                                                              content: Text('hiii'),
-                                                                              actions: [
-                                                                                TextButton(
-                                                                                  onPressed: () => Navigator.pop(alertDialogContext),
-                                                                                  child: Text('Ok'),
-                                                                                ),
-                                                                              ],
-                                                                            );
-                                                                          },
-                                                                        );
                                                                         FFAppState()
                                                                             .removeAtIndexFromPerformanceStageContent(stageContentIndex);
                                                                         safeSetState(
                                                                             () {});
-                                                                        safeSetState(
-                                                                            () {});
+                                                                        await StageContentTable()
+                                                                            .delete(
+                                                                          matchingRows: (rows) =>
+                                                                              rows.eqOrNull(
+                                                                            'id',
+                                                                            getJsonField(
+                                                                              stageContentItem,
+                                                                              r'''$.id''',
+                                                                            ),
+                                                                          ),
+                                                                        );
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                        if (Navigator.of(context)
+                                                                            .canPop()) {
+                                                                          context
+                                                                              .pop();
+                                                                        }
+                                                                        context
+                                                                            .pushNamed(
+                                                                          EditStageWidget
+                                                                              .routeName,
+                                                                          queryParameters:
+                                                                              {
+                                                                            'stageId':
+                                                                                serializeParam(
+                                                                              widget!.stageId,
+                                                                              ParamType.int,
+                                                                            ),
+                                                                          }.withoutNulls,
+                                                                        );
                                                                       },
                                                                     ),
                                                                   ),
@@ -1074,8 +1089,11 @@ class _EditStageWidgetState extends State<EditStageWidget> {
                                                                             .delete(
                                                                           matchingRows: (rows) =>
                                                                               rows.eqOrNull(
-                                                                            'stage_id',
-                                                                            widget!.stageId,
+                                                                            'id',
+                                                                            getJsonField(
+                                                                              stageContentItem,
+                                                                              r'''$.id''',
+                                                                            ),
                                                                           ),
                                                                         );
                                                                         Navigator.pop(

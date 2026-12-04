@@ -62,10 +62,10 @@ class _AddVenueContent5WidgetState extends State<AddVenueContent5Widget> {
             widget!.venueId,
           ),
         );
-        for (int loop1Index = 0;
-            loop1Index < _model.venueImageOutput!.length;
-            loop1Index++) {
-          final currentLoop1Item = _model.venueImageOutput![loop1Index];
+        for (int loop1Index = 0; loop1Index >= 0; loop1Index++) {
+          final loop$1Items = _model.venueImageOutput;
+          if (loop$1Items == null || loop1Index >= loop$1Items.length) break;
+          final currentLoop1Item = loop$1Items[loop1Index];
           FFAppState().addToContentList(ContentListStruct(
             thumbnailImage: _model.venueImageOutput
                 ?.elementAtOrNull(loop1Index)
@@ -1137,10 +1137,11 @@ class _AddVenueContent5WidgetState extends State<AddVenueContent5Widget> {
                     } else {
                       if (FFAppState().userType == Type.Musician) {
                         for (int loop1Index = 0;
-                            loop1Index < FFAppState().contentList.length;
+                            loop1Index >= 0;
                             loop1Index++) {
-                          final currentLoop1Item =
-                              FFAppState().contentList[loop1Index];
+                          final loop$1Items = FFAppState().contentList;
+                          if (loop1Index >= loop$1Items.length) break;
+                          final currentLoop1Item = loop$1Items[loop1Index];
                           await MusicianContentTable().insert({
                             'created_by': FFAppState().userId,
                             'content': FFAppState()
